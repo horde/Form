@@ -146,7 +146,6 @@ class TextTypeTest extends TestCase
         // Access protected property via reflection for testing
         $reflection = new ReflectionClass($type);
         $regexProp = $reflection->getProperty('_regex');
-        $regexProp->setAccessible(true);
         $regexProp->setValue($type, '/^[0-9]+$/');
 
         $var = $this->createMockVariable(false);

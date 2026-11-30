@@ -201,7 +201,6 @@ class DatetimeTypeFormatterTest extends TestCase
         // Access the internal _mdy component to verify it received the formatter
         $reflection = new ReflectionClass($type);
         $mdyProperty = $reflection->getProperty('_mdy');
-        $mdyProperty->setAccessible(true);
         $mdy = $mdyProperty->getValue($type);
 
         // Test that the formatter was passed through by checking formatting output
