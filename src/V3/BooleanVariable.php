@@ -38,7 +38,9 @@ class BooleanVariable extends BaseVariable
     //TODO: Rename back to getInfo() after the V3 transition
     protected function getInfoV3($vars)
     {
-        return Horde_String::lower($vars->get($this->getVarName())) == 'on';
+        $value = $vars->get($this->getVarName());
+        return in_array($value, [true, 1, '1'], true)
+            || (is_string($value) && Horde_String::lower($value) === 'on');
     }
 
     /**

@@ -461,11 +461,9 @@ class CrudFormTest extends TestCase
         $this->assertIsString($info['name']);
         $this->assertIsString($info['email']);
         $this->assertIsString($info['status']);
-        // Boolean might be string '1' or int 1 or boolean
-        $this->assertTrue(
-            in_array($info['notifications'], ['1', '0', 1, 0, true, false], true),
-            'Notifications should be a boolean-like value'
-        );
+        $this->assertTrue($info['notifications']);
+        unset($data['notifications']);
+        $this->assertFalse($form->getInfo($data)['notifications']);
     }
 
     /**
