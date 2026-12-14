@@ -40,7 +40,7 @@ class BooleanVariable extends BaseVariable
     {
         $value = $vars->get($this->getVarName());
         return in_array($value, [true, 1, '1'], true)
-            || (is_string($value) && Horde_String::lower($value) === 'on');
+            || (is_string($value) && Horde_String::lower($value) === 'on');  // TODO: Convert to Horde\Util\HordeString
     }
 
     /**
